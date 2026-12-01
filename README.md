@@ -1,9 +1,9 @@
-# LIFE STUDIO — Respiratory System Studio
+# LIFE STUDIO — Multiscale Computational Biology
 
-An integrated computational respiratory biology workspace for exploring respiratory anatomy, ventilation, gas exchange and reproducible educational experiments.
+A unified multiscale computational-biology environment. Cell Studio is the first interactive world; respiratory physiology is one domain studio within the larger platform.
 
 **Repository:** `begumjasminara137-cell/life-studio-respiratory`  
-**Current version:** `0.2.0`  
+**Current version:** `0.3.0`  
 **Implementation status:** Initial interactive research build
 
 ## What is included
@@ -11,9 +11,11 @@ An integrated computational respiratory biology workspace for exploring respirat
 - A responsive React + TypeScript application shell.
 - A shared multiscale biological object model spanning atoms through organisms.
 - A validated biological entity/process registry with reciprocal hierarchy checks.
-- A deterministic fixed-step simulation core with snapshots, bounded execution and model/engine provenance.
+- A deterministic fixed-step simulation core with snapshots, bounded execution, scheduled events, resumable checkpoints and model/engine provenance.
+- An in-memory simulation model registry with stable IDs, versions, domain filtering and metadata discovery.
+- A dimensional unit registry with validated conversions for pressure, volume, time, length, mass, amount, concentration, flow and temperature.
 - A LIFE STUDIO Core explorer for browsing the shared catalogue and running a dimensionless engine demonstration.
-- A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
+- An animated 3D Cell Studio with selectable organelles, a universal inspector, X-ray view, playback controls and a staged cell-construction workspace.\n- A shared cell/organelle catalogue covering nucleus, mitochondria, Golgi apparatus, endoplasmic reticulum, ribosomes, lysosomes, plasma membrane and cytoplasm.\n- A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
 - Interactive respiratory parameter sliders.
 - A typed, validated physiology engine.
 - A dynamic single-compartment breathing-cycle model with volume, airflow and pressure-component traces.
@@ -145,3 +147,9 @@ MIT. See [LICENSE](LICENSE).
 ## LIFE STUDIO shared core (v0.2.0)
 
 The Core navigation view exposes the universal biological object catalogue, multiscale hierarchy and process participants. The registry checks unique identifiers, reciprocal parent/child relationships and process references. The shared simulation runner records time snapshots and provenance while rejecting non-finite state values and excessive step counts. See [the core architecture specification](docs/life-studio-core.md). This is the first shared foundation milestone; the existing respiratory calculations have not yet all been migrated to the new generic simulation contracts.
+
+## Simulation engine v0.2.0
+
+The shared runner now supports scheduled state events, periodic/final checkpoints and resuming from a checkpoint with matching model identity, version and parameter values. Model discovery is handled by an in-memory registry. See [simulation engine documentation](docs/simulation-engine.md) for behaviour and limitations. This remains a deterministic scalar-state CPU engine; it is not a spatial, stochastic or clinical simulator.
+
+The shared unit conversion layer is documented in [simulation engine and unit notes](docs/simulation-engine.md). Model parameters are not yet dimensionally enforced throughout all simulation functions.

@@ -22,7 +22,7 @@ The included two-compartment exchange example is dimensionless and exists to tes
 - Research workbench: experiments, datasets, notebooks, citations, model versions and exports.
 - Persistence adapters: local-first now; future database adapters must preserve schema versions and provenance.
 
-The respiratory application is the host shell and first studio. It has not yet been refactored to consume every core contract. This milestone establishes the shared foundation; later integration must migrate respiratory models without changing their scientific meaning.
+The host shell is LIFE STUDIO itself. Cell Studio is the first interactive domain workspace; Respiratory is a later physiology studio, not the platform's centre. The Cell Studio prototype currently renders a generic eukaryotic cell and exposes selectable structures, X-ray styling, animation playback and a staged construction sequence. It is not yet a complete cell editor or a validated spatial simulation.
 
 ## Validation and integrity
 - Entity IDs must be unique within a registry.
