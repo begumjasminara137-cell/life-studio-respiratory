@@ -488,7 +488,7 @@ export default function App() {
             <ExperimentsPage parameters={parameters} results={results} runs={runs} onRecord={recordExperiment} onExport={exportExperiments} />
           )}
           {activeView === "research" && <ResearchPage results={results} />}
-          <footer className="page-footer"><span>LIFE STUDIO / RESPIRATORY SYSTEM</span><span>MODEL VERSION 0.1.1 · RESEARCH BUILD</span></footer>
+          <footer className="page-footer"><span>LIFE STUDIO / RESPIRATORY SYSTEM</span><span>MODEL VERSION 0.1.2 · RESEARCH BUILD</span></footer>
         </div>
       </main>
     </div>
