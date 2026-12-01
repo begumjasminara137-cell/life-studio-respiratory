@@ -66,7 +66,7 @@ function Sidebar({
       <div className="sidebar-project">
         <span className="project-kicker">ACTIVE STUDIO</span>
         <strong>Respiratory System</strong>
-        <span className="project-version">RESEARCH ENVIRONMENT · 0.1</span>
+        <span className="project-version">RESEARCH ENVIRONMENT · 0.3</span>
       </div>
       <nav className="sidebar-nav" aria-label="Main navigation">
         {groups.map((group) => (
