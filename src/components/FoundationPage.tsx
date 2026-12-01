@@ -2,10 +2,13 @@ import { useMemo, useState } from "react";
 import { CORE_BIOLOGICAL_ENTITIES, CORE_BIOLOGICAL_PROCESSES } from "../data/biologicalCatalog";
 import { BiologicalRegistry } from "../engine/biologicalRegistry";
 import { DEMO_DIFFUSION_MODEL, runSimulation } from "../engine/simulationEngine";
+import { SimulationModelRegistry } from "../engine/modelRegistry";
 import type { BiologicalLevel } from "../types/biology";
 
 const LEVELS: BiologicalLevel[] = ["atom","molecule","macromolecule","molecular_complex","organelle","cell","tissue","organ","organ_system","organism"];
 const registry = new BiologicalRegistry(CORE_BIOLOGICAL_ENTITIES, CORE_BIOLOGICAL_PROCESSES);
+const modelRegistry = new SimulationModelRegistry();
+modelRegistry.register(DEMO_DIFFUSION_MODEL);
 
 export function FoundationPage() {
  const [level,setLevel]=useState<BiologicalLevel>("molecule");
@@ -19,7 +22,7 @@ export function FoundationPage() {
    <article className="foundation-stat"><strong>{CORE_BIOLOGICAL_ENTITIES.length}</strong><span>STARTER ENTITIES</span></article>
    <article className="foundation-stat"><strong>{CORE_BIOLOGICAL_PROCESSES.length}</strong><span>PROCESS DEFINITIONS</span></article>
    <article className="foundation-stat"><strong>{LEVELS.length}</strong><span>ORGANISATION LEVELS</span></article>
-   <article className="foundation-stat"><strong>0.1.0</strong><span>CORE ENGINE</span></article>
+   <article className="foundation-stat"><strong>0.2.0</strong><span>CORE ENGINE</span></article>
   </div>
   <section className="panel foundation-panel">
    <div className="panel-heading"><div><span className="eyebrow">UNIVERSAL BIOLOGICAL OBJECT MODEL</span><h3>Explore the hierarchy</h3></div><span className="subtle-badge">SHARED REGISTRY</span></div>
@@ -29,6 +32,10 @@ export function FoundationPage() {
   <section className="panel foundation-panel">
    <div className="panel-heading"><div><span className="eyebrow">BIOLOGICAL PROCESS GRAPH</span><h3>Cross-scale processes</h3></div><span className="subtle-badge">{CORE_BIOLOGICAL_PROCESSES.length} REGISTERED</span></div>
    {CORE_BIOLOGICAL_PROCESSES.map(process=><article className="foundation-process" key={process.id}><div><strong>{process.name}</strong><small>{process.kind.replaceAll("_"," ")} · {process.directionality}</small><p>{process.description}</p></div><span>{process.participantIds.length} participants</span></article>)}
+  </section>
+  <section className="panel foundation-panel">
+   <div className="panel-heading"><div><span className="eyebrow">MODEL REGISTRY</span><h3>Available simulation models</h3></div><span className="subtle-badge">{modelRegistry.size} REGISTERED</span></div>
+   {modelRegistry.describe().map(model=><article className="foundation-process" key={model.id}><div><strong>{model.name}</strong><small>{model.id} · v{model.version} · {model.domain}</small><p>{model.description}</p></div><span>{model.tags.join(" · ")}</span></article>)}
   </section>
   <section className="panel foundation-panel">
    <div className="panel-heading"><div><span className="eyebrow">UNIVERSAL SIMULATION CORE</span><h3>Run the core demonstration</h3></div><span className="subtle-badge">DETERMINISTIC / FIXED STEP</span></div>
