@@ -23,17 +23,21 @@ export function runSimulation<P extends NumericState,S extends NumericState>(mod
  const eventIds=new Set<string>();
  for(const event of events){if(!event.id.trim()||!Number.isFinite(event.time)||event.time<0)throw new Error("Events require an ID and a non-negative finite time.");if(eventIds.has(event.id))throw new Error("Duplicate simulation event ID: "+event.id);eventIds.add(event.id);}
  const startedAt=new Date().toISOString();const snapshots:SimulationRun<S>["snapshots"]=[{time:startTime,state:{...state}}];const checkpoints:SimulationCheckpoint<S>[]=[];
- let elapsed=startTime;const checkpointEvery=options.checkpointEvery??0;
+ const endTime=startTime+duration;let elapsed=startTime;let stepCount=0;const checkpointEvery=options.checkpointEvery??0;
  if(!Number.isInteger(checkpointEvery)||checkpointEvery<0)throw new Error("checkpointEvery must be zero or a positive integer.");
  const applyDueEvents=(atTime:number):string[]=>{const applied:string[]=[];for(const event of events){if(!completed.has(event.id)&&event.time<=atTime+1e-10){const next=event.apply(Object.freeze({...state}));assertFiniteRecord(next,"Event state");state={...next} as S;completed.add(event.id);applied.push(event.id);}}return applied;};
  const initialEvents=applyDueEvents(startTime);if(initialEvents.length)snapshots[0]={time:startTime,state:{...state},eventIds:initialEvents};
- for(let index=0;index<steps;index++){
-  const dt=Math.min(timeStep,duration-(elapsed-startTime));if(dt<=0)break;
-  const next=model.step(Object.freeze({...state}),Object.freeze({...model.parameters}),dt);assertFiniteRecord(next,"Simulation state");state={...next} as S;elapsed+=dt;
+ while(elapsed<endTime-1e-10){
+  if(stepCount>=100000)throw new Error("Simulation exceeds the 100,000-step safety limit after event subdivision.");
+  let dt=Math.min(timeStep,endTime-elapsed);
+  const nextEvent=events.find(event=>!completed.has(event.id)&&event.time>elapsed+1e-10&&event.time<elapsed+dt-1e-10);
+  if(nextEvent)dt=nextEvent.time-elapsed;
+  if(dt<=0)break;
+  const next=model.step(Object.freeze({...state}),Object.freeze({...model.parameters}),dt);assertFiniteRecord(next,"Simulation state");state={...next} as S;elapsed+=dt;stepCount+=1;
   const applied=applyDueEvents(elapsed);snapshots.push({time:elapsed,state:{...state},...(applied.length?{eventIds:applied}:{})});
-  if(checkpointEvery>0&&(index+1)%checkpointEvery===0)checkpoints.push(createCheckpoint(model,elapsed,state,[...completed]));
+  if(checkpointEvery>0&&stepCount%checkpointEvery===0)checkpoints.push(createCheckpoint(model,elapsed,state,[...completed]));
  }
- checkpoints.push(createCheckpoint(model as SimulationModel<NumericState,S>,elapsed,state,[...completed]));
+ checkpoints.push(createCheckpoint(model,elapsed,state,[...completed]));
  return {schemaVersion:1,runId:options.runId??model.id+"-"+Date.now(),modelId:model.id,modelVersion:model.version,status:"completed",startedAt,completedAt:new Date().toISOString(),startTime,endTime:elapsed,timeStep,snapshots,checkpoints,appliedEventIds:[...completed],provenance:{engine:"life-studio-core",engineVersion:SIMULATION_ENGINE_VERSION,inputParameters:{...model.parameters},assumptions:[...(options.assumptions??[])]}};
 }
 export const DEMO_DIFFUSION_MODEL:SimulationModel<{transferCoefficient:number;sourceConcentration:number;destinationConcentration:number},{source:number;destination:number}>={
