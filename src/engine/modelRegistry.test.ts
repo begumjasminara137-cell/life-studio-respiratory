@@ -5,7 +5,7 @@ import {SimulationModelRegistry} from "./modelRegistry";
 
 describe("SimulationModelRegistry",()=>{
  it("registers, retrieves and describes models",()=>{const r=new SimulationModelRegistry();r.register(DEMO_DIFFUSION_MODEL);expect(r.size).toBe(1);expect(r.get(DEMO_DIFFUSION_MODEL.id)?.version).toBe("1.1.0");expect(r.findByDomain("GENERAL")).toHaveLength(1);});
- it("rejects duplicate IDs and invalid parameters",()=>{const r=new SimulationModelRegistry();r.register(DEMO_DIFFUSION_MODEL);expect(()=>r.register(DEMO_DIFFUSION_MODEL)).toThrow(/Duplicate/);const invalid={...DEMO_DIFFUSION_MODEL,id:"invalid:model",parameters:{transferCoefficient:Number.NaN}};expect(()=>r.register(invalid)).toThrow(/finite/);});
+ it("rejects duplicate IDs and invalid parameters",()=>{const r=new SimulationModelRegistry();r.register(DEMO_DIFFUSION_MODEL);expect(()=>r.register(DEMO_DIFFUSION_MODEL)).toThrow(/Duplicate/);const invalid={...DEMO_DIFFUSION_MODEL,id:"invalid:model",parameters:{...DEMO_DIFFUSION_MODEL.parameters,transferCoefficient:Number.NaN}};expect(()=>r.register(invalid)).toThrow(/finite/);});
  const pressureModel:SimulationModel<{pressure:number},{value:number}>={
   id:"test:pressure",version:"1.0.0",name:"Pressure parameter test",description:"Registry validation fixture.",domain:"test",tags:[],
   parameters:{pressure:12},initialState:{value:0},step:state=>({value:state.value}),
