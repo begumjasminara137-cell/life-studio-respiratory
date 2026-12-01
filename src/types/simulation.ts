@@ -1,8 +1,10 @@
+import type { SimulationParameterDefinition } from "./parameters";
+
 export type SimulationStatus = "completed" | "cancelled" | "failed";
 export type NumericState = Record<string, number>;
 export interface SimulationModel<P extends NumericState = NumericState, S extends NumericState = NumericState> {
  id:string; version:string; name:string; description:string; domain:string; tags:string[];
- parameters:P; initialState:S; step:(state:Readonly<S>,parameters:Readonly<P>,deltaTime:number)=>S;
+ parameters:P; parameterSchema?:SimulationParameterDefinition[]; initialState:S; step:(state:Readonly<S>,parameters:Readonly<P>,deltaTime:number)=>S;
 }
 export interface SimulationEvent<S extends NumericState = NumericState> { id:string; time:number; description:string; apply:(state:Readonly<S>)=>S }
 export interface SimulationSnapshot<S extends NumericState> { time:number; state:S; eventIds?:string[] }
