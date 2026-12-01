@@ -22,7 +22,7 @@ describe("simulateGasDiffusion", () => {
   it("represents the expected direction of the two gas gradients", () => {
     const result = simulateGasDiffusion(baseline);
     expect(result.oxygen.direction).toBe("ALVEOLI_TO_BLOOD");
-    expect(result.carbonDioxide.direction).toBe("ALVEOLI_TO_BLOOD");
+    expect(result.carbonDioxide.direction).toBe("BLOOD_TO_ALVEOLI");
   });
 
   it("increases the index when relative surface area increases", () => {
@@ -56,6 +56,14 @@ describe("simulateGasDiffusion", () => {
       alveolarOxygenPressureMmHg: -5,
     });
     expect(result.isPressureDomainValid).toBe(false);
+  });
+
+  it("reverses the carbon-dioxide direction when the gradient reverses", () => {
+    const result = simulateGasDiffusion({
+      ...baseline,
+      incomingCapillaryCarbonDioxidePressureMmHg: 30,
+    });
+    expect(result.carbonDioxide.direction).toBe("ALVEOLI_TO_BLOOD");
   });
 
   it("rejects non-positive membrane properties", () => {
