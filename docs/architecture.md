@@ -61,3 +61,8 @@ Local browser storage is device/browser-specific and may be cleared by the user 
 `src/engine/diffusionEngine.ts` implements a pure normalised Fick-law comparison. `src/components/DiffusionLab.tsx` provides exploratory input controls and presents direction, signed pressure gradient and a dimensionless relative index. It is intentionally not a gas-transfer-rate calculator.
 
 The engine is independent from React. The component receives the current simplified alveolar oxygen estimate and uses arterial CO2 pressure as the documented approximation for alveolar CO2 pressure.
+
+
+## Shared LIFE STUDIO domain core
+
+The platform-wide object model and deterministic simulation runner are defined in `src/types/biology.ts`, `src/types/simulation.ts`, `src/engine/biologicalRegistry.ts` and `src/engine/simulationEngine.ts`. The starter catalogue lives in `src/data/biologicalCatalog.ts`. The Core view is a read-only explorer over these contracts. The respiratory module remains the first domain studio, but a full migration of its existing calculations into the generic simulation interface is a separate integration milestone. The core architecture, validation rules and current limitations are documented in `docs/life-studio-core.md`.
