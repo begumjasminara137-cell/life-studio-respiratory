@@ -3,12 +3,16 @@
 An integrated computational respiratory biology workspace for exploring respiratory anatomy, ventilation, gas exchange and reproducible educational experiments.
 
 **Repository:** `begumjasminara137-cell/life-studio-respiratory`  
-**Current version:** `0.1.2`  
+**Current version:** `0.2.0`  
 **Implementation status:** Initial interactive research build
 
 ## What is included
 
 - A responsive React + TypeScript application shell.
+- A shared multiscale biological object model spanning atoms through organisms.
+- A validated biological entity/process registry with reciprocal hierarchy checks.
+- A deterministic fixed-step simulation core with snapshots, bounded execution and model/engine provenance.
+- A LIFE STUDIO Core explorer for browsing the shared catalogue and running a dimensionless engine demonstration.
 - A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
 - Interactive respiratory parameter sliders.
 - A typed, validated physiology engine.
@@ -74,6 +78,7 @@ npm run build
 src/
   App.tsx
   components/
+    FoundationPage.tsx
     FlowWave.tsx
     MetricCard.tsx
     ParameterSlider.tsx
@@ -81,12 +86,19 @@ src/
     MechanicsLab.tsx
     DiffusionLab.tsx
   data/
+    biologicalCatalog.ts
     defaultParameters.ts
   engine/
+    biologicalRegistry.ts
+    biologicalRegistry.test.ts
+    simulationEngine.ts
+    simulationEngine.test.ts
     respiratoryEngine.ts
     respiratoryEngine.test.ts
     validation.ts
   types/
+    biology.ts
+    simulation.ts
     respiratory.ts
     mechanics.ts
     experiments.ts
@@ -95,6 +107,7 @@ src/
     experimentStorage.test.ts
   styles.css
 docs/
+  life-studio-core.md
   architecture.md
   scientific-models.md
 .github/
@@ -128,3 +141,7 @@ Every model output must remain distinguishable from real observations. Equations
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## LIFE STUDIO shared core (v0.2.0)
+
+The Core navigation view exposes the universal biological object catalogue, multiscale hierarchy and process participants. The registry checks unique identifiers, reciprocal parent/child relationships and process references. The shared simulation runner records time snapshots and provenance while rejecting non-finite state values and excessive step counts. See [the core architecture specification](docs/life-studio-core.md). This is the first shared foundation milestone; the existing respiratory calculations have not yet all been migrated to the new generic simulation contracts.
