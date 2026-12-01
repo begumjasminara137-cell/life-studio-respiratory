@@ -12,9 +12,11 @@ An integrated computational respiratory biology workspace for exploring respirat
 - A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
 - Interactive respiratory parameter sliders.
 - A typed, validated physiology engine.
+- A dynamic single-compartment breathing-cycle model with volume, airflow and pressure-component traces.
 - Minute ventilation and alveolar ventilation calculations.
 - Inspired oxygen partial pressure and a simplified alveolar oxygen estimate.
 - Anatomy, breathing mechanics, gas-exchange, experiment and methods views.
+- Exploratory compliance, airway-resistance and inspiratory-time controls.
 - Session-level experiment snapshots.
 - Unit tests and a GitHub Actions quality workflow.
 
@@ -73,6 +75,7 @@ src/
     MetricCard.tsx
     ParameterSlider.tsx
     RespiratoryScene.tsx
+    MechanicsLab.tsx
   data/
     defaultParameters.ts
   engine/
@@ -103,7 +106,7 @@ See [architecture notes](docs/architecture.md) for the intended LIFE STUDIO inte
 
 1. Persistent experiment records with export and provenance.
 2. Anatomical layer selection and labelled airway branching.
-3. Dynamic pressure, volume and airflow visualisations.
+3. Extend the current idealised pressure, volume and airflow model with separately documented mechanics modules.
 4. Alveolar-capillary diffusion model with explicit assumptions.
 5. Pulmonary circulation and haemoglobin transport modules.
 6. Public-data import with dataset licences and provenance.
