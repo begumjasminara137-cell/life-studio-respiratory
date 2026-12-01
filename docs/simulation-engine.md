@@ -16,3 +16,7 @@ Checkpoints are currently in-memory data structures. Durable storage, schema mig
 
 ## Limitations
 This is an extensible deterministic scalar-state runner, not a general-purpose numerical solver. It does not yet implement spatial meshes, differential-equation solvers, stochastic processes, parallel/GPU execution, unit-aware arithmetic, cancellation or asynchronous streaming. Model validity depends on the scientific implementation and evidence; passing software tests does not validate biological accuracy. Never use its outputs for clinical decisions.
+
+## Dimensional unit registry
+
+A central unit registry supports conversions for pressure, volume, time, length, mass, amount, concentration, volume flow and temperature. Each unit declares a physical dimension, scale to a base unit and affine offset. Conversion rejects unknown units and cross-dimension operations. The registry is currently a conversion utility; simulation parameters remain plain numeric values and do not yet carry enforced units through every model calculation.
