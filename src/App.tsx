@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { FlowWave } from "./components/FlowWave";
 import { MetricCard } from "./components/MetricCard";
+import { MechanicsLab } from "./components/MechanicsLab";
 import { ParameterSlider } from "./components/ParameterSlider";
 import { RespiratoryScene } from "./components/RespiratoryScene";
 import { DEFAULT_PARAMETERS, PARAMETER_DEFINITIONS } from "./data/defaultParameters";
@@ -264,6 +265,7 @@ function MechanicsPage({
           <button className="secondary-button" onClick={onToggleBreathing}>{isBreathing ? "Pause 3D breathing animation" : "Resume 3D breathing animation"}</button>
         </div>
       </div>
+      <MechanicsLab respiratory={parameters} />
       <section className="formula-card">
         <span className="eyebrow">CORE RELATIONSHIP</span>
         <div className="formula">V̇A = (VT − VD) × f</div>
