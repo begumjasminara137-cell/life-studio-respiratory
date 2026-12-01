@@ -13,6 +13,7 @@ An integrated computational respiratory biology workspace for exploring respirat
 - A validated biological entity/process registry with reciprocal hierarchy checks.
 - A deterministic fixed-step simulation core with snapshots, bounded execution, scheduled events, resumable checkpoints and model/engine provenance.
 - An in-memory simulation model registry with stable IDs, versions, domain filtering and metadata discovery.
+- A dimensional unit registry with validated conversions for pressure, volume, time, length, mass, amount, concentration, flow and temperature.
 - A LIFE STUDIO Core explorer for browsing the shared catalogue and running a dimensionless engine demonstration.
 - A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
 - Interactive respiratory parameter sliders.
@@ -150,3 +151,5 @@ The Core navigation view exposes the universal biological object catalogue, mult
 ## Simulation engine v0.2.0
 
 The shared runner now supports scheduled state events, periodic/final checkpoints and resuming from a checkpoint with matching model identity, version and parameter values. Model discovery is handled by an in-memory registry. See [simulation engine documentation](docs/simulation-engine.md) for behaviour and limitations. This remains a deterministic scalar-state CPU engine; it is not a spatial, stochastic or clinical simulator.
+
+The shared unit conversion layer is documented in [simulation engine and unit notes](docs/simulation-engine.md). Model parameters are not yet dimensionally enforced throughout all simulation functions.
