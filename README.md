@@ -3,7 +3,7 @@
 An integrated computational respiratory biology workspace for exploring respiratory anatomy, ventilation, gas exchange and reproducible educational experiments.
 
 **Repository:** `begumjasminara137-cell/life-studio-respiratory`  
-**Current version:** `0.1.1`  
+**Current version:** `0.1.2`  
 **Implementation status:** Initial interactive research build
 
 ## What is included
@@ -13,10 +13,12 @@ An integrated computational respiratory biology workspace for exploring respirat
 - Interactive respiratory parameter sliders.
 - A typed, validated physiology engine.
 - A dynamic single-compartment breathing-cycle model with volume, airflow and pressure-component traces.
+- A normalised alveolar diffusion explorer based on the proportional form of Fick's law.
 - Minute ventilation and alveolar ventilation calculations.
 - Inspired oxygen partial pressure and a simplified alveolar oxygen estimate.
 - Anatomy, breathing mechanics, gas-exchange, experiment and methods views.
 - Exploratory compliance, airway-resistance and inspiratory-time controls.
+- Adjustable capillary pressure gradients and relative membrane surface area, thickness and permeability.
 - Session-level experiment snapshots saved in browser-local storage.
 - Versioned JSON export of experiment parameters, outputs and model status.
 - Unit tests and a GitHub Actions quality workflow.
@@ -77,6 +79,7 @@ src/
     ParameterSlider.tsx
     RespiratoryScene.tsx
     MechanicsLab.tsx
+    DiffusionLab.tsx
   data/
     defaultParameters.ts
   engine/
@@ -104,7 +107,7 @@ See [architecture notes](docs/architecture.md) for the intended LIFE STUDIO inte
 
 - Experiment records are stored locally in the browser and can be exported as JSON. They are not synchronised across devices.
 - The 3D anatomy is a stylised schematic and is not to scale.
-- The gas exchange display is conceptual; it is not a spatial diffusion simulation.
+- The gas-exchange diagram is conceptual. The diffusion explorer calculates dimensionless relative indices, not physical gas-transfer rates or spatial diffusion.
 - No real patient data is collected or stored.
 - No LIFE STUDIO parent-platform integration has been implemented yet.
 
