@@ -10,6 +10,7 @@ function calculateRelativeIndex(
   signedGradientMmHg: number,
   referenceGradientMmHg: number,
   parameters: DiffusionParameters,
+  positiveDirection: "ALVEOLI_TO_BLOOD" | "BLOOD_TO_ALVEOLI",
 ): GasDiffusionResult {
   const relativeDiffusionIndex =
     (Math.abs(signedGradientMmHg) / referenceGradientMmHg) *
@@ -22,9 +23,11 @@ function calculateRelativeIndex(
     relativeDiffusionIndex,
     direction:
       signedGradientMmHg > 0
-        ? "ALVEOLI_TO_BLOOD"
+        ? positiveDirection
         : signedGradientMmHg < 0
-          ? "BLOOD_TO_ALVEOLI"
+          ? positiveDirection === "ALVEOLI_TO_BLOOD"
+            ? "BLOOD_TO_ALVEOLI"
+            : "ALVEOLI_TO_BLOOD"
           : "NO_NET_GRADIENT",
     referenceGradientMmHg,
   };
@@ -63,8 +66,8 @@ export function simulateGasDiffusion(
     parameters.alveolarCarbonDioxidePressureMmHg;
 
   return {
-    oxygen: calculateRelativeIndex(oxygenGradient, 60, parameters),
-    carbonDioxide: calculateRelativeIndex(carbonDioxideGradient, 6, parameters),
+    oxygen: calculateRelativeIndex(oxygenGradient, 60, parameters, "ALVEOLI_TO_BLOOD"),
+    carbonDioxide: calculateRelativeIndex(carbonDioxideGradient, 6, parameters, "BLOOD_TO_ALVEOLI"),
     isPressureDomainValid,
     modelStatus: "SIMPLIFIED_MODEL",
     assumptions: [
