@@ -72,3 +72,46 @@ The engine uses arterial carbon-dioxide pressure as an approximation of alveolar
 - Model calibration against appropriately licensed, documented research datasets.
 
 Each extension must be independently tested and must retain a clear distinction between observations and simulated outputs.
+
+
+## Dynamic breathing-cycle model (added in v0.1 development)
+
+The breathing mechanics lab generates one idealised cycle using a prescribed half-cosine volume waveform.
+
+Let:
+- (T = 60/f) be the cycle duration in seconds;
+- (T_i = alpha T) be the inspiratory duration;
+- (T_e = T - T_i) be the expiratory duration;
+- (V_T) be tidal volume converted to litres.
+
+During inspiration, for (0 leq t < T_i):
+
+`V(t) = VT / 2 × [1 − cos(πt / Ti)]`
+
+`Flow(t) = dV/dt = VTπ / (2Ti) × sin(πt / Ti)`
+
+During expiration, for (Ti leq t leq T), with (u = (t - Ti) / Te):
+
+`V(t) = VT / 2 × [1 + cos(πu)]`
+
+`Flow(t) = dV/dt = −VTπ / (2Te) × sin(πu)`
+
+The sign convention is positive for inspiration and negative for expiration.
+
+The single-compartment mechanical components are:
+
+`Pelastic = V / C`
+
+`Presistive = R × Flow`
+
+`Pmodel = Pelastic + Presistive`
+
+where compliance (C) is in L/cmH2O and resistance (R) is in cmH2O/(L/s).
+
+### Important interpretation
+
+This is a prescribed-waveform educational model. It calculates a pressure component needed under constant, linear compliance and resistance assumptions. It does not solve a complete respiratory mechanics differential equation and does not represent measured alveolar pressure, pleural pressure, airway pressure, muscle pressure or patient-specific physiology.
+
+The waveform is generated from the selected tidal volume and respiratory rate. Compliance and resistance change the modelled pressure components, not the prescribed volume waveform.
+
+The output must therefore be described as an **idealised single-compartment model**, not a realistic patient simulation. All settings are exploratory values, not clinical reference ranges.
