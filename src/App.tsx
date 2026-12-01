@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FlowWave } from "./components/FlowWave";
 import { MetricCard } from "./components/MetricCard";
 import { MechanicsLab } from "./components/MechanicsLab";
@@ -6,6 +6,8 @@ import { ParameterSlider } from "./components/ParameterSlider";
 import { RespiratoryScene } from "./components/RespiratoryScene";
 import { DEFAULT_PARAMETERS, PARAMETER_DEFINITIONS } from "./data/defaultParameters";
 import { simulateRespiration } from "./engine/respiratoryEngine";
+import { loadExperimentRuns, saveExperimentRuns, serializeExperimentRuns } from "./storage/experimentStorage";
+import type { ExperimentRun } from "./types/experiments";
 import type {
   ParameterDefinition,
   ParameterKey,
@@ -14,14 +16,6 @@ import type {
 } from "./types/respiratory";
 
 type ViewKey = "overview" | "anatomy" | "mechanics" | "gas" | "experiments" | "research";
-
-interface ExperimentRun {
-  id: number;
-  label: string;
-  createdAt: string;
-  parameters: RespiratoryParameters;
-  results: RespiratoryResults;
-}
 
 const NAV_ITEMS: { key: ViewKey; label: string; symbol: string; group: string }[] = [
   { key: "overview", label: "Overview", symbol: "◫", group: "WORKSPACE" },
@@ -323,11 +317,13 @@ function ExperimentsPage({
   results,
   runs,
   onRecord,
+  onExport,
 }: {
   parameters: RespiratoryParameters;
   results: RespiratoryResults;
   runs: ExperimentRun[];
   onRecord: () => void;
+  onExport: () => void;
 }) {
   return (
     <div className="page-stack">
@@ -342,7 +338,13 @@ function ExperimentsPage({
         <button className="primary-button" onClick={onRecord}>＋ Record experiment</button>
       </section>
       <section className="panel">
-        <div className="panel-heading"><div><span className="eyebrow">SESSION HISTORY</span><h3>Recorded model runs</h3></div><span className="subtle-badge">{runs.length} SAVED IN THIS SESSION</span></div>
+        <div className="panel-heading">
+          <div><span className="eyebrow">LOCAL RESEARCH ARCHIVE</span><h3>Recorded model runs</h3></div>
+          <div className="experiment-actions">
+            <span className="subtle-badge">{runs.length} STORED ON THIS DEVICE</span>
+            <button className="text-button export-button" onClick={onExport} disabled={runs.length === 0}>↓ Export JSON</button>
+          </div>
+        </div>
         {runs.length === 0 ? (
           <div className="empty-state"><span>⌁</span><strong>No experiments recorded yet</strong><p>Adjust parameters in Breathing Mechanics, then record a run here.</p></div>
         ) : (
@@ -357,7 +359,7 @@ function ExperimentsPage({
           </div>
         )}
       </section>
-      <p className="panel-footnote">Records currently remain in this browser session. Persistent storage and export are planned for a later milestone.</p>
+      <p className="panel-footnote">Experiment snapshots are saved in this browser on this device. Export JSON to create a portable research record. Clearing browser site data may remove local records.</p>
     </div>
   );
 }
@@ -394,7 +396,21 @@ export default function App() {
   const [activeView, setActiveView] = useState<ViewKey>("overview");
   const [parameters, setParameters] = useState<RespiratoryParameters>(DEFAULT_PARAMETERS);
   const [isBreathing, setIsBreathing] = useState(true);
-  const [runs, setRuns] = useState<ExperimentRun[]>([]);
+  const [runs, setRuns] = useState<ExperimentRun[]>(() => {
+    try {
+      return loadExperimentRuns(window.localStorage);
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      saveExperimentRuns(runs, window.localStorage);
+    } catch {
+      // Browser storage may be unavailable or blocked; the session still works.
+    }
+  }, [runs]);
   const results = useMemo(() => simulateRespiration(parameters), [parameters]);
 
   function updateParameter(key: ParameterKey, value: number) {
@@ -413,13 +429,27 @@ export default function App() {
       {
         id,
         label: `Respiratory run ${current.length + 1}`,
-        createdAt: new Date(id).toLocaleString(),
+        createdAt: new Date(id).toISOString(),
+        modelVersion: "0.1.1",
         parameters: { ...parameters },
         results: { ...results, assumptions: [...results.assumptions], units: { ...results.units } },
       },
       ...current,
     ]);
     setActiveView("experiments");
+  }
+
+  function exportExperiments() {
+    const json = serializeExperimentRuns(runs);
+    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `life-studio-respiratory-experiments-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -450,10 +480,10 @@ export default function App() {
           )}
           {activeView === "gas" && <GasExchangePage results={results} />}
           {activeView === "experiments" && (
-            <ExperimentsPage parameters={parameters} results={results} runs={runs} onRecord={recordExperiment} />
+            <ExperimentsPage parameters={parameters} results={results} runs={runs} onRecord={recordExperiment} onExport={exportExperiments} />
           )}
           {activeView === "research" && <ResearchPage results={results} />}
-          <footer className="page-footer"><span>LIFE STUDIO / RESPIRATORY SYSTEM</span><span>MODEL VERSION 0.1.0 · RESEARCH BUILD</span></footer>
+          <footer className="page-footer"><span>LIFE STUDIO / RESPIRATORY SYSTEM</span><span>MODEL VERSION 0.1.1 · RESEARCH BUILD</span></footer>
         </div>
       </main>
     </div>
