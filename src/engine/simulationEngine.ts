@@ -15,11 +15,13 @@ export function runSimulation<P extends NumericState,S extends NumericState>(mod
  const steps=Math.ceil(duration/timeStep);if(steps>100000)throw new Error("Simulation exceeds the 100,000-step safety limit.");
  assertFiniteRecord(model.parameters,"Parameter");
  const resume=options.resumeFrom;
- if(resume&&(resume.modelId!==model.id||resume.modelVersion!==model.version))throw new Error("Checkpoint model identity or version does not match the selected model.");\n if(resume&&JSON.stringify(resume.inputParameters)!==JSON.stringify(model.parameters))throw new Error("Checkpoint parameters do not match the selected model parameters.");
+ if(resume&&(resume.modelId!==model.id||resume.modelVersion!==model.version))throw new Error("Checkpoint model identity or version does not match the selected model.");
+ if(resume&&JSON.stringify(resume.inputParameters)!==JSON.stringify(model.parameters))throw new Error("Checkpoint parameters do not match the selected model parameters.");
  const startTime=resume?.time??0;let state={...(resume?.state??model.initialState)} as S;assertFiniteRecord(state,"Initial state");
  const completed=new Set(resume?.completedEventIds??[]);
  const events=[...(options.events??[])].sort((a,b)=>a.time-b.time||a.id.localeCompare(b.id));
- const eventIds=new Set<string>();\n for(const event of events){if(!event.id.trim()||!Number.isFinite(event.time)||event.time<0)throw new Error("Events require an ID and a non-negative finite time.");if(eventIds.has(event.id))throw new Error("Duplicate simulation event ID: "+event.id);eventIds.add(event.id);}
+ const eventIds=new Set<string>();
+ for(const event of events){if(!event.id.trim()||!Number.isFinite(event.time)||event.time<0)throw new Error("Events require an ID and a non-negative finite time.");if(eventIds.has(event.id))throw new Error("Duplicate simulation event ID: "+event.id);eventIds.add(event.id);}
  const startedAt=new Date().toISOString();const snapshots:SimulationRun<S>["snapshots"]=[{time:startTime,state:{...state}}];const checkpoints:SimulationCheckpoint<S>[]=[];
  let elapsed=startTime;const checkpointEvery=options.checkpointEvery??0;
  if(!Number.isInteger(checkpointEvery)||checkpointEvery<0)throw new Error("checkpointEvery must be zero or a positive integer.");
