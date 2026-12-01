@@ -39,3 +39,18 @@ These integration points are planned. They are not yet connected to the TanvirOS
 - Add unit tests for each equation and boundary condition.
 - Preserve model status, assumptions and parameter sets with results.
 - Never silently reinterpret a real dataset as synthetic data or vice versa.
+
+
+## Experiment persistence
+
+Experiment snapshots are stored in browser `localStorage` under a versioned application key. The storage adapter is isolated in `src/storage/experimentStorage.ts` so it can later be replaced or extended by a LIFE STUDIO persistence service.
+
+The JSON export includes:
+- export schema version;
+- application identifier and export timestamp;
+- experiment IDs and timestamps;
+- the exact respiratory parameter set;
+- calculated outputs, units, model status and assumptions;
+- model version.
+
+Local browser storage is device/browser-specific and may be cleared by the user or browser. JSON export is the portable backup mechanism in this milestone. No cloud synchronisation or patient-data collection is implemented.
