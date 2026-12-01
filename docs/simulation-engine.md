@@ -15,8 +15,12 @@ The engine can emit checkpoints periodically and at completion. A checkpoint inc
 Checkpoints are currently in-memory data structures. Durable storage, schema migration and checkpoint signing are not implemented. The current resume path assumes the same parameter set and event definitions are supplied; applications should preserve those alongside the checkpoint for reproducibility.
 
 ## Limitations
-This is an extensible deterministic scalar-state runner, not a general-purpose numerical solver. It does not yet implement spatial meshes, differential-equation solvers, stochastic processes, parallel/GPU execution, unit-aware arithmetic, cancellation or asynchronous streaming. Model validity depends on the scientific implementation and evidence; passing software tests does not validate biological accuracy. Never use its outputs for clinical decisions.
+This is an extensible deterministic scalar-state runner, not a general-purpose numerical solver. It does not yet implement spatial meshes, differential-equation solvers, stochastic processes, parallel/GPU execution, unit-aware arithmetic inside model calculations, cancellation or asynchronous streaming. Model validity depends on the scientific implementation and evidence; passing software tests does not validate biological accuracy. Never use its outputs for clinical decisions.
 
-## Dimensional unit registry
+## Dimensional units and parameter metadata
 
-A central unit registry supports conversions for pressure, volume, time, length, mass, amount, concentration, volume flow and temperature. Each unit declares a physical dimension, scale to a base unit and affine offset. Conversion rejects unknown units and cross-dimension operations. The registry is currently a conversion utility; simulation parameters remain plain numeric values and do not yet carry enforced units through every model calculation.
+A central unit registry supports conversions for pressure, volume, time, length, mass, amount, concentration, volume flow and temperature. Each unit declares a physical dimension, scale to a base unit and affine offset. Conversion rejects unknown units and cross-dimension operations.
+
+Models may now declare a `parameterSchema` alongside their numeric parameter values. Each definition identifies a parameter key, label, unit, physical dimension and optional numeric bounds. Registration checks that the parameter exists, the unit is known, the unit dimension matches the declared dimension, and the configured value falls within the declared bounds. Duplicate and malformed definitions are rejected. The model registry includes this metadata in its model descriptors.
+
+This is a metadata and registration-time validation layer, not yet unit-aware arithmetic: model step functions still receive ordinary numbers. The application must use explicit conversions and scientifically consistent units inside calculations until dimensional quantities are integrated into the solver.
