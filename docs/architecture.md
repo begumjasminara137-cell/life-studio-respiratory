@@ -54,3 +54,10 @@ The JSON export includes:
 - model version.
 
 Local browser storage is device/browser-specific and may be cleared by the user or browser. JSON export is the portable backup mechanism in this milestone. No cloud synchronisation or patient-data collection is implemented.
+
+
+## Gas diffusion model
+
+`src/engine/diffusionEngine.ts` implements a pure normalised Fick-law comparison. `src/components/DiffusionLab.tsx` provides exploratory input controls and presents direction, signed pressure gradient and a dimensionless relative index. It is intentionally not a gas-transfer-rate calculator.
+
+The engine is independent from React. The component receives the current simplified alveolar oxygen estimate and uses arterial CO2 pressure as the documented approximation for alveolar CO2 pressure.
