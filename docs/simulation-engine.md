@@ -7,7 +7,7 @@ The model registry stores versioned models under stable IDs and supports retriev
 The runner uses deterministic fixed time steps on the CPU. It validates duration, step size and numeric state, caps a run at 100,000 steps, and records an initial snapshot plus each subsequent state. Model step functions should be pure: no network, browser state, random global state or UI side effects.
 
 ## Scheduled events
-A run may supply events with a stable ID, simulation time and pure state transformation. Events are sorted by time and then ID, and applied once when their scheduled time is reached. Applied event IDs are recorded in the run and checkpoints. Event callbacks are executable code, so only trusted application-defined models/events should be run; do not execute arbitrary imported scripts.
+A run may supply events with a stable ID, simulation time and pure state transformation. Events are sorted by time and then ID, and applied once at their scheduled simulation time. The runner subdivides a time step when necessary to land exactly on an event time. Applied event IDs are recorded in the run and checkpoints. Event callbacks are executable code, so only trusted application-defined models/events should be run; do not execute arbitrary imported scripts.
 
 ## Checkpoints and resuming
 The engine can emit checkpoints periodically and at completion. A checkpoint includes schema version, model identity/version, engine version, simulation time, state, completed event IDs and creation timestamp. Resuming requires an exact model ID and version match. The caller supplies the remaining duration; a run starting at checkpoint time t with duration d ends at t+d.
