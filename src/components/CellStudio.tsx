@@ -46,7 +46,9 @@ function CellWorld({ selected, setSelected, playing, speed, xray, showLabels }: 
   })), []);
   useFrame(({ clock }) => {
     const t = clock.elapsedTime * speed;
-    if (cell.current) {\n      cell.current.rotation.x = orbit.current.x;\n      cell.current.rotation.y = orbit.current.y + (playing ? Math.sin(t * 0.16) * 0.18 + t * 0.035 : 0);\n    }
+    if (cell.current) {
+      cell.current.rotation.x = orbit.current.x;
+      cell.current.rotation.y = orbit.current.y + (playing ? Math.sin(t * 0.16) * 0.18 + t * 0.035 : 0);\n    }
     if (membrane.current) {
       const pulse = playing ? 1 + Math.sin(t * 1.25) * 0.009 : 1;
       membrane.current.scale.setScalar(pulse);
