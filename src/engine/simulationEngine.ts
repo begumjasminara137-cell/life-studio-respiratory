@@ -1,7 +1,7 @@
 import type { NumericState, SimulationCheckpoint, SimulationEvent, SimulationModel, SimulationRun } from "../types/simulation";
 export const SIMULATION_ENGINE_VERSION="0.2.0";
 function assertFiniteRecord(record:NumericState,label:string):void{for(const [key,value] of Object.entries(record))if(!Number.isFinite(value))throw new Error(label+' "'+key+'" must be finite.');}
-export function createCheckpoint<S extends NumericState>(model:SimulationModel<NumericState,S>,time:number,state:S,completedEventIds:string[]=[]):SimulationCheckpoint<S>{
+export function createCheckpoint<P extends NumericState,S extends NumericState>(model:SimulationModel<P,S>,time:number,state:S,completedEventIds:string[]=[]):SimulationCheckpoint<S>{
  if(!Number.isFinite(time)||time<0)throw new Error("Checkpoint time must be finite and non-negative.");assertFiniteRecord(state,"Checkpoint state");
  return {schemaVersion:1,modelId:model.id,modelVersion:model.version,engineVersion:SIMULATION_ENGINE_VERSION,time,state:{...state},completedEventIds:[...completedEventIds],inputParameters:{...model.parameters},createdAt:new Date().toISOString()};
 }
@@ -31,7 +31,7 @@ export function runSimulation<P extends NumericState,S extends NumericState>(mod
   const dt=Math.min(timeStep,duration-(elapsed-startTime));if(dt<=0)break;
   const next=model.step(Object.freeze({...state}),Object.freeze({...model.parameters}),dt);assertFiniteRecord(next,"Simulation state");state={...next} as S;elapsed+=dt;
   const applied=applyDueEvents(elapsed);snapshots.push({time:elapsed,state:{...state},...(applied.length?{eventIds:applied}:{})});
-  if(checkpointEvery>0&&(index+1)%checkpointEvery===0)checkpoints.push(createCheckpoint(model as SimulationModel<NumericState,S>,elapsed,state,[...completed]));
+  if(checkpointEvery>0&&(index+1)%checkpointEvery===0)checkpoints.push(createCheckpoint(model,elapsed,state,[...completed]));
  }
  checkpoints.push(createCheckpoint(model as SimulationModel<NumericState,S>,elapsed,state,[...completed]));
  return {schemaVersion:1,runId:options.runId??model.id+"-"+Date.now(),modelId:model.id,modelVersion:model.version,status:"completed",startedAt,completedAt:new Date().toISOString(),startTime,endTime:elapsed,timeStep,snapshots,checkpoints,appliedEventIds:[...completed],provenance:{engine:"life-studio-core",engineVersion:SIMULATION_ENGINE_VERSION,inputParameters:{...model.parameters},assumptions:[...(options.assumptions??[])]}};
