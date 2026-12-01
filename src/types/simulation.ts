@@ -1,11 +1,15 @@
 export type SimulationStatus = "completed" | "cancelled" | "failed";
-export interface SimulationModel<P extends Record<string,number>,S extends Record<string,number>> {
- id:string; version:string; name:string; description:string; parameters:P; initialState:S;
- step:(state:Readonly<S>,parameters:Readonly<P>,deltaTime:number)=>S;
+export type NumericState = Record<string, number>;
+export interface SimulationModel<P extends NumericState = NumericState, S extends NumericState = NumericState> {
+ id:string; version:string; name:string; description:string; domain:string; tags:string[];
+ parameters:P; initialState:S; step:(state:Readonly<S>,parameters:Readonly<P>,deltaTime:number)=>S;
 }
-export interface SimulationSnapshot<S extends Record<string,number>> { time:number; state:S }
-export interface SimulationRun<S extends Record<string,number>> {
+export interface SimulationEvent<S extends NumericState = NumericState> { id:string; time:number; description:string; apply:(state:Readonly<S>)=>S }
+export interface SimulationSnapshot<S extends NumericState> { time:number; state:S; eventIds?:string[] }
+export interface SimulationCheckpoint<S extends NumericState> { schemaVersion:1; modelId:string; modelVersion:string; engineVersion:string; time:number; state:S; completedEventIds:string[]; createdAt:string }
+export interface SimulationRun<S extends NumericState> {
  schemaVersion:1; runId:string; modelId:string; modelVersion:string; status:SimulationStatus;
- startedAt:string; completedAt:string; timeStep:number; snapshots:SimulationSnapshot<S>[];
- provenance:{engine:"life-studio-core";engineVersion:string;inputParameters:Record<string,number>;assumptions:string[]};
+ startedAt:string; completedAt:string; startTime:number; endTime:number; timeStep:number;
+ snapshots:SimulationSnapshot<S>[]; checkpoints:SimulationCheckpoint<S>[]; appliedEventIds:string[];
+ provenance:{engine:"life-studio-core";engineVersion:string;inputParameters:NumericState;assumptions:string[]};
 }
