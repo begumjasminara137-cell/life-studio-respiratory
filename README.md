@@ -3,7 +3,7 @@
 An integrated computational respiratory biology workspace for exploring respiratory anatomy, ventilation, gas exchange and reproducible educational experiments.
 
 **Repository:** `begumjasminara137-cell/life-studio-respiratory`  
-**Current version:** `0.1.0`  
+**Current version:** `0.1.1`  
 **Implementation status:** Initial interactive research build
 
 ## What is included
@@ -17,7 +17,8 @@ An integrated computational respiratory biology workspace for exploring respirat
 - Inspired oxygen partial pressure and a simplified alveolar oxygen estimate.
 - Anatomy, breathing mechanics, gas-exchange, experiment and methods views.
 - Exploratory compliance, airway-resistance and inspiratory-time controls.
-- Session-level experiment snapshots.
+- Session-level experiment snapshots saved in browser-local storage.
+- Versioned JSON export of experiment parameters, outputs and model status.
 - Unit tests and a GitHub Actions quality workflow.
 
 ## Scientific model
@@ -84,6 +85,11 @@ src/
     validation.ts
   types/
     respiratory.ts
+    mechanics.ts
+    experiments.ts
+  storage/
+    experimentStorage.ts
+    experimentStorage.test.ts
   styles.css
 docs/
   architecture.md
@@ -96,7 +102,7 @@ See [architecture notes](docs/architecture.md) for the intended LIFE STUDIO inte
 
 ## Current limitations
 
-- Experiment records are held in component state for the current browser session only.
+- Experiment records are stored locally in the browser and can be exported as JSON. They are not synchronised across devices.
 - The 3D anatomy is a stylised schematic and is not to scale.
 - The gas exchange display is conceptual; it is not a spatial diffusion simulation.
 - No real patient data is collected or stored.
