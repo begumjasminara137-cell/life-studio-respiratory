@@ -3,7 +3,6 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import type { Group, Mesh } from "three";
 
 type StructureId = "membrane" | "cytoplasm" | "nucleus" | "mitochondrion" | "golgi" | "er" | "ribosome" | "lysosome";
-type ViewMode = "standard" | "xray";
 
 const STRUCTURES: { id: StructureId; name: string; role: string; detail: string; colour: string }[] = [
   { id: "membrane", name: "Cell membrane", role: "Selective boundary", detail: "A selectively permeable phospholipid bilayer with embedded proteins. It separates the cell from its surroundings and helps regulate exchange and signalling.", colour: "#6bd8cf" },
