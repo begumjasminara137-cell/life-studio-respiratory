@@ -1,0 +1,41 @@
+# Application architecture
+
+## Current implementation
+
+The application is a Vite + React + TypeScript single-page application.
+
+- `src/App.tsx`: application shell, navigation, state and current studio views.
+- `src/components/`: reusable metric, parameter, waveform and 3D scene components.
+- `src/data/defaultParameters.ts`: illustrative initial parameters and slider metadata.
+- `src/engine/`: pure physiology calculations and input validation.
+- `src/types/`: shared TypeScript contracts.
+- `docs/`: scientific and engineering documentation.
+- `.github/workflows/quality.yml`: type-check, tests and production build.
+
+## Dependency boundaries
+
+The physiology engine is independent of React and Three.js. It accepts typed parameter objects and returns typed results. The UI calls the engine and presents its outputs.
+
+The 3D scene is a visual representation only. It must not become the source of physiological calculations.
+
+## Planned LIFE STUDIO integration
+
+The respiratory module should eventually consume shared LIFE STUDIO contracts for:
+
+- biological object identity and classification;
+- experiment and model provenance;
+- simulation snapshots and version history;
+- dataset references and licences;
+- shared object selection and navigation.
+
+These integration points are planned. They are not yet connected to the TanvirOS or LIFE STUDIO repositories.
+
+## Engineering rules
+
+- Keep calculation functions pure where practical.
+- Validate inputs at the engine boundary.
+- Express units in field names or explicit metadata.
+- Keep UI components separate from scientific calculations.
+- Add unit tests for each equation and boundary condition.
+- Preserve model status, assumptions and parameter sets with results.
+- Never silently reinterpret a real dataset as synthetic data or vice versa.
