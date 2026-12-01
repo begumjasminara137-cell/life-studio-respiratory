@@ -366,3 +366,59 @@ a { color: inherit; }
 .foundation-process>span{color:#7ec8ca;font:8px var(--mono);white-space:nowrap}
 .foundation-run{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:5px}
 @media(max-width:760px){.foundation-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.foundation-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* LIFE STUDIO / Cell Studio */
+.cell-studio{display:grid;gap:17px}
+.cell-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:8px 0 2px}
+.cell-hero h2{margin:11px 0 9px;color:#edf7f7;font:700 clamp(28px,3.5vw,42px)/1.08 'Manrope',sans-serif;letter-spacing:-.055em}
+.cell-hero p{max-width:650px;margin:0;color:#91a7b1;font-size:12px;line-height:1.85}
+.cell-hero-status{display:grid;grid-template-columns:8px auto;align-items:center;gap:0 8px;padding:11px 13px;border:1px solid rgba(104,209,213,.18);border-radius:5px;color:#9bd8d4;font:8px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.cell-hero-status small{grid-column:2;color:#6e8995;font-size:7px;margin-top:5px}
+.cell-live-dot{width:7px;height:7px;border-radius:50%;background:#76d9ae;box-shadow:0 0 12px #76d9ae;animation:cell-pulse 1.8s ease-in-out infinite}
+@keyframes cell-pulse{0%,100%{opacity:1;box-shadow:0 0 5px #76d9ae}50%{opacity:.45;box-shadow:0 0 15px #76d9ae}}
+.cell-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.72fr);gap:14px;align-items:stretch}
+.cell-viewport-panel,.cell-inspector,.cell-info-card,.cell-builder{min-width:0;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(17,34,48,.97),rgba(9,22,34,.96))}
+.cell-viewport-panel{overflow:hidden}
+.cell-viewport-top{display:flex;justify-content:space-between;align-items:center;padding:16px 17px;border-bottom:1px solid var(--line)}
+.cell-viewport-top strong{display:block;margin-top:6px;font:600 12px 'Manrope',sans-serif}
+.cell-viewport{height:465px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,rgba(47,112,125,.23),rgba(12,28,42,.1) 52%,transparent 75%)}
+.cell-viewport canvas{display:block}
+.cell-viewport-caption{position:absolute;left:15px;right:15px;bottom:12px;display:flex;justify-content:space-between;gap:10px;color:#688493;font:7px var(--mono);letter-spacing:.08em;pointer-events:none}
+.cell-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);background:rgba(7,18,29,.42)}
+.cell-toolbar button{padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:rgba(18,39,53,.65);color:#91a9b5;font-size:9px}
+.cell-toolbar button.is-on{border-color:rgba(104,209,213,.42);color:#b9efeb;background:rgba(53,131,139,.17)}
+.cell-speed{display:flex;align-items:center;gap:8px;margin-left:auto;color:#7794a1;font:8px var(--mono)}
+.cell-speed input{width:85px;accent-color:#68d1d5}
+.cell-speed output{min-width:30px;color:#9de0dc}
+.cell-inspector{padding:17px;display:flex;flex-direction:column}
+.cell-inspector-head{display:flex;justify-content:space-between;align-items:center}
+.cell-inspector-index{color:#668391;font:8px var(--mono)}
+.cell-structure-mark{display:grid;place-items:center;width:46px;height:46px;margin:21px 0 15px;border:1px solid currentColor;border-radius:14px 5px 14px 5px;background:rgba(104,209,213,.055);font-size:25px}
+.cell-inspector h3{margin:7px 0 5px;font:700 19px 'Manrope',sans-serif;letter-spacing:-.03em}
+.cell-role{color:#80bfc1;font:8px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.cell-inspector>p{margin:13px 0 17px;color:#91a6b1;font-size:10px;line-height:1.8}
+.cell-inspector-divider{height:1px;background:var(--line);margin:0 0 15px}
+.cell-structure-list{display:grid;gap:4px;margin-top:10px}
+.cell-structure-list button{display:flex;align-items:center;gap:9px;padding:8px 7px;border:1px solid transparent;border-radius:4px;background:transparent;color:#9bb0bb;text-align:left;font-size:9px}
+.cell-structure-list button.is-selected{border-color:rgba(104,209,213,.25);background:rgba(58,132,140,.13);color:#e0f3f1}
+.cell-structure-list button i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;box-shadow:0 0 7px currentColor}
+.cell-structure-list button span{flex:1}
+.cell-structure-list button b{color:#6eb9b9;font:9px var(--mono)}
+.cell-builder-button{margin-top:auto;padding:10px;border:1px solid rgba(104,209,213,.3);border-radius:4px;background:rgba(48,122,132,.13);color:#a8e3df;font-size:9px}
+.cell-builder{padding:18px}
+.cell-builder h3,.cell-info-card h3{margin:7px 0;font:700 15px 'Manrope',sans-serif}
+.cell-builder>div:first-child p,.cell-info-card p{max-width:680px;margin:0;color:#8ca2ad;font-size:10px;line-height:1.8}
+.cell-build-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:17px}
+.cell-build-steps>div{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:4px;background:rgba(5,17,28,.35);color:#8da4af;font-size:9px}
+.cell-build-steps small{color:#6a929b;font:8px var(--mono)}
+.cell-build-steps .is-current{border-color:rgba(104,209,213,.45);background:rgba(52,126,137,.17);color:#d4f3ef}
+.cell-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cell-info-card{padding:17px}
+.cell-scale-path{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:17px;padding:12px;border:1px solid var(--line);border-radius:5px;color:#87a2ae;font:8px var(--mono)}
+.cell-scale-path i{color:#5b9da3;font-style:normal}
+.cell-scale-path b{color:#b5efea}
+.cell-model-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px}
+.cell-model-tags span{padding:6px 7px;border:1px solid var(--line);border-radius:3px;color:#80a1ad;font:7px var(--mono);letter-spacing:.06em}
+@media(max-width:1050px){.cell-workspace{grid-template-columns:minmax(0,1.3fr) minmax(245px,.8fr)}.cell-viewport{height:410px}}
+@media(max-width:760px){.cell-hero{display:grid;align-items:start}.cell-hero-status{width:max-content}.cell-workspace,.cell-lower-grid{grid-template-columns:1fr}.cell-viewport{height:360px}.cell-inspector{min-height:0}.cell-build-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cell-speed{margin-left:0}.cell-viewport-caption{font-size:6px}}
