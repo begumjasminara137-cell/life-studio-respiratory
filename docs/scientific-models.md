@@ -115,3 +115,10 @@ This is a prescribed-waveform educational model. It calculates a pressure compon
 The waveform is generated from the selected tidal volume and respiratory rate. Compliance and resistance change the modelled pressure components, not the prescribed volume waveform.
 
 The output must therefore be described as an **idealised single-compartment model**, not a realistic patient simulation. All settings are exploratory values, not clinical reference ranges.
+
+
+## Experiment record provenance
+
+Each recorded run stores the parameter set, calculation outputs, model status, assumptions, creation timestamp and model version. Export files use schema version 1. A future schema change should include an explicit migration path rather than silently changing the meaning of existing fields.
+
+Stored experiments are model snapshots, not medical records or observations from people. Browser-local storage is not a secure clinical data repository.
