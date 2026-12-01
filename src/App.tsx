@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FlowWave } from "./components/FlowWave";
 import { MetricCard } from "./components/MetricCard";
 import { MechanicsLab } from "./components/MechanicsLab";
+import { DiffusionLab } from "./components/DiffusionLab";
 import { ParameterSlider } from "./components/ParameterSlider";
 import { RespiratoryScene } from "./components/RespiratoryScene";
 import { DEFAULT_PARAMETERS, PARAMETER_DEFINITIONS } from "./data/defaultParameters";
@@ -269,7 +270,7 @@ function MechanicsPage({
   );
 }
 
-function GasExchangePage({ results }: { results: RespiratoryResults }) {
+function GasExchangePage({ results, parameters }: { results: RespiratoryResults; parameters: RespiratoryParameters }) {
   return (
     <div className="page-stack">
       <section className="page-intro">
@@ -303,6 +304,10 @@ function GasExchangePage({ results }: { results: RespiratoryResults }) {
         <MetricCard label="Inspired oxygen pressure" value={format(results.inspiredOxygenPressureMmHg, 1)} unit="mmHg" detail="PIO₂ after humidification in this model" accent="cyan" />
         <MetricCard label="Estimated alveolar oxygen pressure" value={format(results.estimatedAlveolarOxygenPressureMmHg, 1)} unit="mmHg" detail="PAO₂ estimate from the simplified equation" accent="coral" />
       </div>
+      <DiffusionLab
+        alveolarOxygenPressureMmHg={results.estimatedAlveolarOxygenPressureMmHg}
+        alveolarCarbonDioxidePressureMmHg={parameters.arterialCO2MmHg}
+      />
       <section className="formula-card">
         <span className="eyebrow">SIMPLIFIED ALVEOLAR GAS EQUATION</span>
         <div className="formula">PAO₂ ≈ FiO₂ × (Patm − PH₂O) − PaCO₂ / R</div>
@@ -478,7 +483,7 @@ export default function App() {
               onToggleBreathing={() => setIsBreathing((current) => !current)}
             />
           )}
-          {activeView === "gas" && <GasExchangePage results={results} />}
+          {activeView === "gas" && <GasExchangePage results={results} parameters={parameters} />}
           {activeView === "experiments" && (
             <ExperimentsPage parameters={parameters} results={results} runs={runs} onRecord={recordExperiment} onExport={exportExperiments} />
           )}
