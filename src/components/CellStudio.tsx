@@ -39,12 +39,14 @@ function CellWorld({ selected, setSelected, playing, speed, xray, showLabels }: 
   const cell = useRef<Group>(null!);
   const nucleus = useRef<Mesh>(null!);
   const membrane = useRef<Mesh>(null!);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const orbit = useRef({ x: 0, y: 0 });
   const particles = useMemo(() => Array.from({ length: 48 }, (_, i) => ({
     angle: i * 2.399, radius: 0.38 + (i % 7) * 0.095, y: ((i % 9) - 4) * 0.105, size: 0.012 + (i % 3) * 0.005,
   })), []);
   useFrame(({ clock }) => {
     const t = clock.elapsedTime * speed;
-    if (playing && cell.current) cell.current.rotation.y = Math.sin(t * 0.16) * 0.18 + t * 0.035;
+    if (cell.current) {\n      cell.current.rotation.x = orbit.current.x;\n      cell.current.rotation.y = orbit.current.y + (playing ? Math.sin(t * 0.16) * 0.18 + t * 0.035 : 0);\n    }
     if (membrane.current) {
       const pulse = playing ? 1 + Math.sin(t * 1.25) * 0.009 : 1;
       membrane.current.scale.setScalar(pulse);
@@ -53,7 +55,7 @@ function CellWorld({ selected, setSelected, playing, speed, xray, showLabels }: 
   });
   const select = (id: StructureId) => setSelected(id);
   const faded = (id: StructureId) => xray && selected !== id;
-  return <group ref={cell}>
+  return <group ref={cell} onPointerDown={(event) => { drag.current = { x: event.clientX, y: event.clientY }; }} onPointerMove={(event) => { if (drag.current) { const dx = event.clientX - drag.current.x; const dy = event.clientY - drag.current.y; orbit.current.y += dx * 0.006; orbit.current.x = Math.max(-0.9, Math.min(0.9, orbit.current.x + dy * 0.004)); drag.current = { x: event.clientX, y: event.clientY }; } }} onPointerUp={() => { drag.current = null; }} onPointerLeave={() => { drag.current = null; }}>
     <mesh ref={membrane} onClick={(e) => { e.stopPropagation(); select("membrane"); }}>
       <sphereGeometry args={[1.65, 64, 48]} />
       <meshPhysicalMaterial color={selected === "membrane" ? "#a4fff0" : "#4aaea9"} transparent opacity={xray ? 0.12 : 0.23} roughness={0.24} metalness={0.04} transmission={0.25} thickness={0.25} side={2} />
@@ -128,7 +130,7 @@ export function CellStudio() {
             <pointLight position={[1, -2, -2]} intensity={1.1} color="#b18ae8" />
             <CellWorld selected={selected} setSelected={setSelected} playing={playing} speed={speed} xray={xray} showLabels={showLabels} />
           </Canvas>
-          <div className="cell-viewport-caption"><span>DRAG / ORBIT NOT YET ENABLED</span><span>CLICK A STRUCTURE TO INSPECT</span></div>
+          <div className="cell-viewport-caption"><span>DRAG TO ORBIT</span><span>CLICK A STRUCTURE TO INSPECT</span></div>
         </div>
         <div className="cell-toolbar">
           <button className={playing ? "is-on" : ""} onClick={() => setPlaying((v) => !v)}>{playing ? "Ⅱ Pause" : "▶ Play"} animation</button>
