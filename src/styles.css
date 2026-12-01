@@ -308,3 +308,10 @@ a { color: inherit; }
   .mechanics-chart__heading { align-items: start; flex-direction: column; gap: 4px; }
   .mechanics-chart svg { height: 105px; }
 }
+
+.experiment-actions { display: flex; align-items: center; gap: 10px; }
+.export-button { border: 1px solid rgba(104,209,213,.2); border-radius: 4px; padding: 6px 9px; }
+.export-button:disabled { cursor: not-allowed; opacity: .38; }
+@media (max-width: 560px) {
+  .experiment-actions { align-items: end; flex-direction: column; gap: 6px; }
+}
