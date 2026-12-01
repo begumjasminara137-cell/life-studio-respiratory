@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { FlowWave } from "./components/FlowWave";
+import { FoundationPage } from "./components/FoundationPage";
 import { MetricCard } from "./components/MetricCard";
 import { MechanicsLab } from "./components/MechanicsLab";
 import { DiffusionLab } from "./components/DiffusionLab";
@@ -16,9 +17,10 @@ import type {
   RespiratoryResults,
 } from "./types/respiratory";
 
-type ViewKey = "overview" | "anatomy" | "mechanics" | "gas" | "experiments" | "research";
+type ViewKey = "foundation" | "overview" | "anatomy" | "mechanics" | "gas" | "experiments" | "research";
 
 const NAV_ITEMS: { key: ViewKey; label: string; symbol: string; group: string }[] = [
+  { key: "foundation", label: "LIFE STUDIO Core", symbol: "◇", group: "CORE" },
   { key: "overview", label: "Overview", symbol: "◫", group: "WORKSPACE" },
   { key: "anatomy", label: "Anatomy explorer", symbol: "◎", group: "WORKSPACE" },
   { key: "mechanics", label: "Breathing mechanics", symbol: "↗", group: "PHYSIOLOGY" },
@@ -54,7 +56,7 @@ function Sidebar({
   activeView: ViewKey;
   onNavigate: (view: ViewKey) => void;
 }) {
-  const groups = ["WORKSPACE", "PHYSIOLOGY", "RESEARCH"];
+  const groups = ["CORE", "WORKSPACE", "PHYSIOLOGY", "RESEARCH"];
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -464,6 +466,7 @@ export default function App() {
         <Header activeView={activeView} />
         <div className="page-content">
           <div className="notice-bar"><span className="notice-icon">i</span><span>Educational simulation only. Outputs are illustrative and must not be used for medical decisions.</span></div>
+          {activeView === "foundation" && <FoundationPage />}
           {activeView === "overview" && (
             <Overview
               parameters={parameters}
