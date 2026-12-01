@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { FlowWave } from "./components/FlowWave";
+import { CellStudio } from "./components/CellStudio";
 import { FoundationPage } from "./components/FoundationPage";
 import { MetricCard } from "./components/MetricCard";
 import { MechanicsLab } from "./components/MechanicsLab";
@@ -17,12 +18,13 @@ import type {
   RespiratoryResults,
 } from "./types/respiratory";
 
-type ViewKey = "foundation" | "overview" | "anatomy" | "mechanics" | "gas" | "experiments" | "research";
+type ViewKey = "cell" | "foundation" | "overview" | "anatomy" | "mechanics" | "gas" | "experiments" | "research";
 
 const NAV_ITEMS: { key: ViewKey; label: string; symbol: string; group: string }[] = [
   { key: "foundation", label: "LIFE STUDIO Core", symbol: "◇", group: "CORE" },
-  { key: "overview", label: "Overview", symbol: "◫", group: "WORKSPACE" },
-  { key: "anatomy", label: "Anatomy explorer", symbol: "◎", group: "WORKSPACE" },
+  { key: "cell", label: "Cell Studio", symbol: "✳", group: "CELL STUDIO" },
+  { key: "overview", label: "Overview", symbol: "◫", group: "RESPIRATORY STUDIO" },
+  { key: "anatomy", label: "Anatomy explorer", symbol: "◎", group: "RESPIRATORY STUDIO" },
   { key: "mechanics", label: "Breathing mechanics", symbol: "↗", group: "PHYSIOLOGY" },
   { key: "gas", label: "Gas exchange", symbol: "⇄", group: "PHYSIOLOGY" },
   { key: "experiments", label: "Experiment lab", symbol: "⌁", group: "RESEARCH" },
@@ -38,7 +40,7 @@ function Header({ activeView }: { activeView: ViewKey }) {
   return (
     <header className="topbar">
       <div>
-        <div className="breadcrumb">LIFE STUDIO <span>/</span> RESPIRATORY SYSTEM</div>
+        <div className="breadcrumb">LIFE STUDIO <span>/</span> {activeView === "cell" || activeView === "foundation" ? "CELL & BIOLOGICAL CORE" : "RESPIRATORY SYSTEM"}</div>
         <h1>{current?.label ?? "Respiratory Studio"}</h1>
       </div>
       <div className="topbar-status">
@@ -56,7 +58,7 @@ function Sidebar({
   activeView: ViewKey;
   onNavigate: (view: ViewKey) => void;
 }) {
-  const groups = ["CORE", "WORKSPACE", "PHYSIOLOGY", "RESEARCH"];
+  const groups = ["CORE", "CELL STUDIO", "RESPIRATORY STUDIO", "PHYSIOLOGY", "RESEARCH"];
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -65,7 +67,7 @@ function Sidebar({
       </div>
       <div className="sidebar-project">
         <span className="project-kicker">ACTIVE STUDIO</span>
-        <strong>Respiratory System</strong>
+        <strong>{activeView === "cell" || activeView === "foundation" ? "Cell & Biological Core" : "Respiratory System"}</strong>
         <span className="project-version">RESEARCH ENVIRONMENT · 0.3</span>
       </div>
       <nav className="sidebar-nav" aria-label="Main navigation">
@@ -400,7 +402,7 @@ function ResearchPage({ results }: { results: RespiratoryResults }) {
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewKey>("overview");
+  const [activeView, setActiveView] = useState<ViewKey>("cell");
   const [parameters, setParameters] = useState<RespiratoryParameters>(DEFAULT_PARAMETERS);
   const [isBreathing, setIsBreathing] = useState(true);
   const [runs, setRuns] = useState<ExperimentRun[]>(() => {
@@ -466,6 +468,7 @@ export default function App() {
         <Header activeView={activeView} />
         <div className="page-content">
           <div className="notice-bar"><span className="notice-icon">i</span><span>Educational simulation only. Outputs are illustrative and must not be used for medical decisions.</span></div>
+          {activeView === "cell" && <CellStudio />}
           {activeView === "foundation" && <FoundationPage />}
           {activeView === "overview" && (
             <Overview
@@ -491,7 +494,7 @@ export default function App() {
             <ExperimentsPage parameters={parameters} results={results} runs={runs} onRecord={recordExperiment} onExport={exportExperiments} />
           )}
           {activeView === "research" && <ResearchPage results={results} />}
-          <footer className="page-footer"><span>LIFE STUDIO / RESPIRATORY SYSTEM</span><span>MODEL VERSION 0.1.2 · RESEARCH BUILD</span></footer>
+          <footer className="page-footer"><span>LIFE STUDIO / {activeView === "cell" || activeView === "foundation" ? "CELL STUDIO" : "RESPIRATORY SYSTEM STUDIO"}</span><span>MODEL VERSION 0.1.2 · RESEARCH BUILD</span></footer>
         </div>
       </main>
     </div>
