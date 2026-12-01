@@ -1,6 +1,6 @@
-# LIFE STUDIO — Respiratory System Studio
+# LIFE STUDIO — Multiscale Computational Biology
 
-An integrated computational respiratory biology workspace for exploring respiratory anatomy, ventilation, gas exchange and reproducible educational experiments.
+A unified multiscale computational-biology environment. Cell Studio is the first interactive world; respiratory physiology is one domain studio within the larger platform.
 
 **Repository:** `begumjasminara137-cell/life-studio-respiratory`  
 **Current version:** `0.3.0`  
@@ -15,7 +15,7 @@ An integrated computational respiratory biology workspace for exploring respirat
 - An in-memory simulation model registry with stable IDs, versions, domain filtering and metadata discovery.
 - A dimensional unit registry with validated conversions for pressure, volume, time, length, mass, amount, concentration, flow and temperature.
 - A LIFE STUDIO Core explorer for browsing the shared catalogue and running a dimensionless engine demonstration.
-- A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
+- An animated 3D Cell Studio with selectable organelles, a universal inspector, X-ray view, playback controls and a staged cell-construction workspace.\n- A shared cell/organelle catalogue covering nucleus, mitochondria, Golgi apparatus, endoplasmic reticulum, ribosomes, lysosomes, plasma membrane and cytoplasm.\n- A 3D schematic of the trachea and lungs, animated with a breathing-rate control.
 - Interactive respiratory parameter sliders.
 - A typed, validated physiology engine.
 - A dynamic single-compartment breathing-cycle model with volume, airflow and pressure-component traces.
